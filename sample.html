@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      table {
+        border: 1px solid #ccc;
+      }
+      tbody,
+      td,
+      th {
+        border: 1px solid #ccc;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <table>
+      <tbody>
+        <tr>
+          <th>제목</th>
+          <td><input type="text" id="title" /></td>
+        </tr>
+        <tr>
+          <th>작성자</th>
+          <td><input type="text" id="writer" /></td>
+        </tr>
+        <tr>
+          <th>내용</th>
+          <td><textarea name="" id="content"></textarea></td>
+        </tr>
+        <tr>
+          <td colspan="2">
+            <button onclick="insertBoard()">등록</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <div id="boardList">
+      <table>
+        <thead>
+          <tr>
+            <th>글번호</th>
+            <th>제목</th>
+            <th>작성자</th>
+            <th>글내용</th>
+            <th>삭제</th>
+            <th>수정</th>
+          </tr>
+        </thead>
+
+        <tbody id="list"></tbody>
+      </table>
+    </div>
+    <script src="sample.js"></script>
+    <script>
+      fetch("http://localhost:3000/board") //
+        .then((resp) => resp.json())
+        .then((data) => {
+          console.log(data);
+          data.forEach((ele) => {
+            console.log(ele); //꼭 확인하기. 2026.02.05.
+            const tr = makeRow(ele);
+            document.querySelector("#list").appendChild(tr);
+          });
+        });
+
+      function insertBoard() {
+        fetch("http://localhost:3000/board_insert", {
+          method: "post",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            title: document.querySelector("#title").value,
+            writer: document.querySelector("#writer").value,
+            content: document.querySelector("#content").value,
+          }),
+        })
+          .then((resp) => resp.json())
+          .then((data) => {
+            console.log(data);
+            if (data.retCode == "OK") {
+              let tr = makeRow(data);
+              document.querySelector("#boardList tbody").appendChild(tr);
+            } else {
+              alert("등록중 예외.");
+            }
+          })
+          .catch((err) => console.log(err));
+      } // end of insertBoard.
+    </script>
+  </body>
+</html>

@@ -14,6 +14,43 @@
         border: 1px solid #ccc;
         text-align: center;
       }
+      .paging {
+        display: flex;
+        justify-content: center;
+        gap: 6px;
+        margin: 30px 0;
+      }
+
+      .paging a {
+        display: inline-block;
+        min-width: 36px;
+        height: 36px;
+        line-height: 36px;
+        text-align: center;
+        text-decoration: none;
+        color: #333;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        font-size: 14px;
+        transition: all 0.2s ease;
+      }
+
+      .paging a:hover {
+        background-color: #f0f0f0;
+      }
+
+      .paging a.active {
+        background-color: #333;
+        color: #fff;
+        border-color: #333;
+        cursor: default;
+      }
+
+      .paging a.disabled {
+        pointer-events: none;
+        color: #aaa;
+        border-color: #eee;
+      }
     </style>
   </head>
   <body>
@@ -53,10 +90,23 @@
 
         <tbody id="list"></tbody>
       </table>
+      <div class="paging">
+        <a href="#" class="first">«</a>
+        <a href="#" class="prev">‹</a>
+
+        <a href="#" class="num active">1</a>
+        <a href="#" class="num">2</a>
+        <a href="#" class="num">3</a>
+        <a href="#" class="num">4</a>
+        <a href="#" class="num">5</a>
+
+        <a href="#" class="next">›</a>
+        <a href="#" class="last">»</a>
+      </div>
     </div>
     <script src="sample.js"></script>
     <script>
-      fetch("http://localhost:3000/board") //
+      fetch("http://localhost:3000/board/" + page) //
         .then((resp) => resp.json())
         .then((data) => {
           console.log(data);

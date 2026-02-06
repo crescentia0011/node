@@ -66,3 +66,31 @@ function makeRow(ele = {}) {
   return tr;
   //td,button
 }
+
+//페이징 a 클릭.
+document.querySelectorAll(".paging a").forEach((aTag) => {
+  aTag.addEventListener("click", (e) => {
+    e.preventDefault();
+    if (aTag.classList.contains("num") === false) {
+      return;
+    }
+    const activeTag = document.querySelector(".paging a.active");
+    if (activeTag) {
+      activeTag.classList.remove("active");
+    }
+    aTag.classList.add("active");
+    document.querySelector("#list").innerHTML = "";
+
+    const page = Number(aTag.innerText);
+    fetch("http://localhost:3000/board/" + page) //
+      .then((resp) => resp.json())
+      .then((data) => {
+        console.log(data);
+        data.forEach((ele) => {
+          console.log(ele); //꼭 확인하기. 2026.02.05.
+          const tr = makeRow(ele);
+          document.querySelector("#list").appendChild(tr);
+        });
+      });
+  });
+});
